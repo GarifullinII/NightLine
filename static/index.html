@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NightLine | Ночной голосовой бот</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <div class="product">NightLine</div>
+        <h1>Ночное обращение по недвижимости</h1>
+      </div>
+      <div class="status" id="llmStatus">Проверка интеграции</div>
+    </header>
+
+    <main class="workspace">
+      <section class="conversation" aria-label="Диалог">
+        <div class="conversation-header">
+          <div>
+            <h2>Диалог</h2>
+            <p id="sessionLabel">Сессия не начата</p>
+          </div>
+          <button class="secondary" id="newSessionBtn" type="button">Новая заявка</button>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <form class="composer" id="composer">
+          <button class="mic" id="micBtn" type="button" title="Голосовой ввод" aria-label="Голосовой ввод">
+            <span id="micIcon">●</span>
+          </button>
+          <input id="messageInput" name="message" autocomplete="off" placeholder="Скажите или введите ответ клиента" />
+          <button class="primary" type="submit">Отправить</button>
+        </form>
+        <div class="speech-note" id="speechNote"></div>
+      </section>
+
+      <aside class="side" aria-label="Карточка обращения">
+        <section class="panel">
+          <h2>Карточка</h2>
+          <dl class="fields" id="fields"></dl>
+        </section>
+
+        <section class="panel">
+          <h2>Flow</h2>
+          <div class="flow">
+            <div>Вход</div>
+            <span></span>
+            <div>Уточнение</div>
+            <span></span>
+            <div>Заявка</div>
+            <span></span>
+            <div>CRM</div>
+          </div>
+        </section>
+
+        <section class="panel final-panel">
+          <h2>Сохраненный результат</h2>
+          <pre id="resultJson">{}</pre>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

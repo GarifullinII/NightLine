@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph input["Вход"]
+        client["Голос или текст клиента"] --> speech["Web Speech API"]
+    end
+
+    subgraph processing["Обработка"]
+        api["FastAPI: session и message"] --> dialog["Сценарий диалога и состояние"]
+        dialog --> extract["Extractors: имя, телефон, время, локация, сделка"]
+        extract --> enough{"Все обязательные поля заполнены?"}
+        enough -->|"нет"| clarify["Уточняющий вопрос"]
+        clarify --> dialog
+        enough -->|"да"| record["RequestRecord: заявка, приоритет, маршрутизация"]
+    end
+
+    subgraph output["Выход"]
+        storage["JSONL: заявка и сессия"] --> outbox["Outbox и CRM webhook"]
+        outbox --> manager["Очередь менеджера"]
+    end
+
+    speech --> api
+    record --> storage
